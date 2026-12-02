@@ -87,7 +87,7 @@ history-ai-production-studio/
 ├── ambient_sound_prompt.txt         # 10 paired-scene timecode blocks (Scenes 01–02 ... 19–20 + Outro)
 ├── build_dashboard.py               # Interactive dark-mode dashboard builder
 ├── sync_subs.py                     # Whisper audio-aligned subtitle synchronizer
-└── dashboard.html                   # 9-Tab Interactive Production Dashboard
+└── dashboard.html                   # 6-Step Copy-Box Interactive Production Dashboard
 ```
 
 ---

@@ -144,7 +144,7 @@ Output base directory defaults to `./outputs/history_prompts/` (override via `HI
 
 ## 5. Built-in Production Scripts
 
-- **[scripts/build_dashboard.py](./scripts/build_dashboard.py)** — Builds `dashboard.html` with 9 interactive tabs (`Thumbnail`, `References`, `Scenes (20)`, `Storyboard Sheets`, `Voice`, `Ambient`, `Subtitles`, `Header`, `S2V`) and 1-click copy buttons.
+- **[scripts/build_dashboard.py](./scripts/build_dashboard.py)** — Builds a clean 6-step Copy-Box `dashboard.html` (`1. Assets` [Character/Location/Vehicle/Prop/Thumbnail], `2. คำพูด`, `3. Storyboard Sheets`, `4. Storyboard to Video`, `5. Subtitles`, `6. Ambient & Header`) with 1-click copy cards, quick-jump bar, and saved progress.
   ```bash
   python build_dashboard.py [episode_dir] [--serve 8080 | --open]
   ```
