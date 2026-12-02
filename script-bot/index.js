@@ -17,9 +17,8 @@ const STYLES = [
 ];
 
 const ENGINES = [
-  'Veo 3.1 (10 Scenes x 8s = 80s)',
-  'Omni Flash (8-10 Scenes x 10s = 80-100s)',
-  'Seedance 2.0 (8-10 Scenes x 10s = 80-100s)'
+  '8s per Scene (20 Scenes x 8s = 160s — Veo 3.1 / Kling / Runway)',
+  '10s per Scene (20 Scenes x 10s = 200s — Omni Flash / Seedance 2.0 / Sora)'
 ];
 
 // Characters not allowed in Windows/cross-platform folder names
@@ -71,9 +70,9 @@ async function main() {
   console.log(`โฟลเดอร์ปลายทาง: ${outputPath}\n`);
 
   const agyPrompt = [
-    `ทำสารคดีประวัติศาสตร์เรื่อง "${topic}" สไตล์ "${style}" สำหรับ ${engine}`,
-    `ให้เริ่มจาก Pre-Flight Plan Check (ตรวจข้อเท็จจริงทางประวัติศาสตร์ก่อนสร้างไฟล์)`,
-    `และเมื่อได้รับอนุมัติ ให้สร้างครบทั้ง 11 ไฟล์มาตรฐานตามสกิล history-script-generator`,
+    `ทำสารคดีประวัติศาสตร์เรื่อง "${topic}" สไตล์ "${style}" แบบ 20 ฉากตามคำพูด (${engine})`,
+    `ให้เริ่มจาก Pre-Flight Plan Check (ตรวจข้อเท็จจริงทางประวัติศาสตร์และวางโครง 20 ฉากตามคำพูดก่อนสร้างไฟล์)`,
+    `และเมื่อได้รับอนุมัติ ให้สร้างครบทั้ง 11 ไฟล์มาตรฐาน (SCENE 01–20) ตามสกิล history-script-generator`,
     `บันทึกลงในโฟลเดอร์ ${outputPath}`
   ].join(' ');
 

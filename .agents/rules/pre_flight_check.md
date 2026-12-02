@@ -16,9 +16,9 @@ You MUST follow this strictly ordered workflow:
 2. **Present the Pre-Flight Plan Check:**
    Output a structured summary to the user outlining:
    - Verified historical facts & context
-   - The 10-scene storyboard arc (Title, Voiceover emotion, and Physical core action)
+   - The **20-scene speech-driven storyboard arc** (`SCENE 01`–`SCENE 20`: 1 spoken voiceover beat = 1 scene — listing Title, Voiceover beat/emotion, and Physical core action)
    - Visual Reference Assets ([LOC-X], [CHAR-X], [VEH-X], [PROP-X])
-   - Engine-independent duration configuration: validate the project's canonical scene duration and confirm that the selected generation tool can accept it.
+   - Engine-independent duration configuration: validate the project's canonical 20-scene duration (e.g., 20 × 8s = 160s or 20 × 10s = 200s) and confirm that the selected generation tool can accept it.
 3. **Pre-Generation Safety Gates:**
    - `[ ]` Historical Realism: Metaphors in VO are interpreted cinematically, not literalized into false history.
    - `[ ]` Strict SFX ONLY: Zero musical instruments (contrabass, cello, morin khuur, gamelan) in video SFX.

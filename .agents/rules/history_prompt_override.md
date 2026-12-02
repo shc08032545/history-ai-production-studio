@@ -146,29 +146,34 @@ Vertical 9:16, photorealistic 8K cinematic I2V, realistic motion physics.
 2. **SUBTITLES.SRT FORMAT (5-7 Words):**
    When generating or calculating `subtitles.srt`, you MUST ensure each line is exactly 5-7 words long. You MUST NEVER split Thai words in half (e.g., do not split "ประวัติศาสตร์" or proper nouns). Use logical phrases/spaces.
 
-3. **AMBIENT SOUND PROMPT:**
-   `ambient_sound_prompt.txt` MUST NOT be a single sentence. It MUST be structured with paired-scene timecodes (20-second gaps for 100s/10-scene videos), e.g.:
+3. **AMBIENT SOUND PROMPT (20 SCENES / 10 PAIRED BLOCKS):**
+   `ambient_sound_prompt.txt` MUST NOT be a single sentence. It MUST be structured with paired-scene timecodes across all **20 scenes** (10 paired blocks — e.g. 20-second gaps for 200s / 10s-per-scene videos, or 16-second gaps for 160s / 8s-per-scene videos):
    `[INSTRUMENTAL ONLY, NO VOCALS, NO CHOIR, NO CHANTING, NO HUMAN VOICES]`
    `[00:00–00:20] Scenes 01–02 (Theme): ...`
    `[00:20–00:40] Scenes 03–04 (Theme): ...`
    `[00:40–01:00] Scenes 05–06 (Theme): ...`
    `[01:00–01:20] Scenes 07–08 (Theme): ...`
    `[01:20–01:40] Scenes 09–10 (Theme): ...`
-   `[01:40–01:50] Outro Fade: ...`
+   `[01:40–02:00] Scenes 11–12 (Theme): ...`
+   `[02:00–02:20] Scenes 13–14 (Theme): ...`
+   `[02:20–02:40] Scenes 15–16 (Theme): ...`
+   `[02:40–03:00] Scenes 17–18 (Theme): ...`
+   `[03:00–03:20] Scenes 19–20 (Theme): ...`
+   `[03:20–03:30] Outro Fade: ...`
 
 4. **FULL GOOGLE FLOW HEADER:**
-   `Header_History.txt` MUST always contain the full 4-step pipeline (Step 1: Visual Assets, Step 2: Thumbnail, Step 3: Storyboard Sheets, Step 4: S2V Prompts) with explicit `SAVE AS:` filenames.
+   `Header_History.txt` MUST always contain the full 4-step pipeline (Step 1: Visual Assets, Step 2: Thumbnail, Step 3: Storyboard Sheets `SCENE 01–20`, Step 4: S2V Prompts `SCENE 01–20`) with explicit `SAVE AS:` filenames.
 
-5. **EPIC VOICEOVER LENGTH & CTA STRICTNESS:**
-   A cinematic 80-second video REQUIRES an epic voiceover script of EXACTLY 180-230 Thai words in `voice.txt`.
-   - It MUST conclude with a punchy, thought-provoking Dilemma Question (CTA).
-   - If your generated voiceover is under 150 words, YOU HAVE FAILED.
+5. **20-BEAT SPEECH-DRIVEN VOICEOVER LENGTH & CTA STRICTNESS:**
+   A cinematic **20-scene** documentary (160–200 seconds) REQUIRES **exactly 20 spoken narration beats/paragraphs** in `voice.txt` (1 spoken beat = 1 scene, ~18–24 Thai words per beat, planning range **360–460 Thai words** governed by actual TTS audio duration).
+   - Beat 20 (`SCENE 20`) MUST conclude with a punchy, thought-provoking Dilemma Question (CTA) — never ask viewers to like, subscribe, or comment.
+   - If your generated voiceover has fewer than 20 beats or is under 300 Thai words, YOU HAVE FAILED.
 
 6. **EMOTION TAGS IN VOICEOVER (voice.txt):**
-   Every paragraph/beat in `voice.txt` MUST start with a cinematic emotion tag in square brackets, e.g. `[melancholic]`, `[somber]`, `[dramatic]`, `[tense]`, `[desperate]`, `[mysterious]`, `[calm]`, `[serious]`, `[epic]`.
+   Every one of the 20 spoken beats in `voice.txt` MUST start with a cinematic emotion tag in square brackets, e.g. `[melancholic]`, `[somber]`, `[dramatic]`, `[tense]`, `[desperate]`, `[mysterious]`, `[calm]`, `[serious]`, `[epic]`.
 
-7. **1-to-1 STRICT PROMPT-TO-VOICEOVER SYNCHRONIZATION:**
-   Every single scene's visual prompts (`IMAGE PROMPT` and `I2V PROMPT`) MUST literally and directly depict the exact action, character, and event being spoken in that corresponding line/paragraph of `voice.txt`.
+7. **1-to-1 STRICT SPEECH-DRIVEN 20-SCENE SYNCHRONIZATION:**
+   `voice.txt` is split into **20 spoken beats (Beat 01–20)**, and each scene (`SCENE 01`–`SCENE 20`) in `script.txt`, `storyboard_sheets.txt`, and `storyboard_to_video/` MUST literally and directly depict the exact action, character, and event spoken in its corresponding voiceover beat (1 spoken beat = 1 scene).
 
 8. **AUTO AUDIO-ALIGNED SUBTITLE SYNC WORKFLOW (sync_subs.py):**
    Whenever the audio voiceover file (e.g. `.mp3`, `.wav`, `.m4a`) is added or generated in the project folder, you MUST run `python sync_subs.py` to auto-align `subtitles.srt` timestamps with AI Whisper speech recognition.
@@ -202,7 +207,7 @@ Vertical 9:16, photorealistic 8K cinematic I2V, realistic motion physics.
     Every historical episode must generate:
     - `storyboard_sheets.txt`: 2x2 chronological panel prompt sheets with clean thin borders and in-frame timestamp overlays.
     - `storyboard_to_video.txt`: Master collection linking each scene's storyboard reference to its I2V motion prompt.
-    - `storyboard_to_video/SCENE_*.txt`: Individual prompt files for rapid execution (`SCENE_01_S2V_...txt` to `SCENE_10_S2V_...txt`).
+    - `storyboard_to_video/SCENE_*.txt`: Individual prompt files for rapid execution (`SCENE_01_S2V_...txt` to `SCENE_20_S2V_...txt`).
     - **MANDATORY CLEAN S2V PROMPT FORMAT:**
       Both in `storyboard_to_video.txt` and in individual `storyboard_to_video/SCENE_*.txt` files, each scene MUST strictly begin directly with:
       ```text
@@ -263,12 +268,12 @@ Vertical 9:16, photorealistic 8K cinematic I2V, realistic motion physics.
     Every generated historical episode MUST produce all 11 core production files:
     1. `Header_History.txt`: Master Flow Header with the full 4-step pipeline, asset naming checklist, character turnaround sheets, thumbnail prompt, 2x2 storyboard sheet prompts, and S2V prompts.
     2. `script.txt`: The master 16-tag modular scene breakdown.
-    3. `voice.txt`: 180–230 Thai words voiceover narration with cinematic emotion tags and a punchy dilemma question CTA.
-    4. `storyboard_sheets.txt`: 2x2 chronological panel prompt sheets with clean thin dividing borders, attached asset references, and in-frame timestamp overlays (`0.0–2.5`, `2.5–5.0`, `5.0–7.5`, `7.5–10.0 sec`).
-    5. `storyboard_to_video.txt`: Master S2V prompt collection linking each scene's storyboard reference to its I2V motion prompt.
-    6. `storyboard_to_video/`: Dedicated directory containing individual scene files (`SCENE_01_S2V_...txt` through `SCENE_10_S2V_...txt`) for rapid 1-click execution.
+    3. `voice.txt`: 20 spoken narration beats (planning range 360–460 Thai words for ~160–200s, 1 beat = 1 scene) with cinematic emotion tags and a punchy dilemma question CTA on Beat 20.
+    4. `storyboard_sheets.txt`: 2x2 chronological panel prompt sheets (`SCENE 01–20`) with clean thin dividing borders, attached asset references, and in-frame timestamp overlays (`0.0–2.5`, `2.5–5.0`, `5.0–7.5`, `7.5–10.0 sec` or `0.0–2.0`, `2.0–4.0`, `4.0–6.0`, `6.0–8.0 sec`).
+    5. `storyboard_to_video.txt`: Master S2V prompt collection (`SCENE 01–20`) linking each scene's storyboard reference to its I2V motion prompt.
+    6. `storyboard_to_video/`: Dedicated directory containing individual scene files (`SCENE_01_S2V_...txt` through `SCENE_20_S2V_...txt`) for rapid 1-click execution.
     7. `subtitles.srt`: 5–7 words per line, synchronized without word-breaking.
-    8. `ambient_sound_prompt.txt`: Paired-scene 20s timecodes, pure instrumental, zero vocals/choir/chants.
+    8. `ambient_sound_prompt.txt`: Paired-scene timecodes across all 20 scenes (10 paired blocks + Outro Fade), pure instrumental, zero vocals/choir/chants.
     9. `build_dashboard.py`: Master dashboard generator supporting S2V cards, Storyboard sheets, Thumbnail fallback, and 1-click copying.
     10. `sync_subs.py`: Smart AI Whisper subtitle synchronizer with dead-air silence trimming (gap >= 0.15s) and automatic dashboard rebuilding.
     11. `dashboard.html`: Dark-mode glassmorphic interactive web dashboard.
