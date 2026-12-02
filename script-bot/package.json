@@ -1,0 +1,13 @@
+{
+  "name": "history-script-bot",
+  "version": "1.0.0",
+  "description": "CLI Bot for generating historical documentary scripts",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "enquirer": "^2.4.1"
+  }
+}

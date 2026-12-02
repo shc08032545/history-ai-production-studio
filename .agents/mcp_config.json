@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "thai-sub-aligner": {
+      "command": "python",
+      "args": ["-m", "mcp_sub_server.server"],
+      "cwd": ".",
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

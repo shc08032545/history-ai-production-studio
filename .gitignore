@@ -1,0 +1,34 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Generated Media & Episode Outputs
+outputs/
+history_outputs/
+*.mp3
+*.wav
+*.m4a
+*.mp4
+*.mov
+*.gif
+*.log
+*.tmp
+
+# Backups & OS Junk
+.backup_*/
+.DS_Store
+Thumbs.db
+desktop.ini
