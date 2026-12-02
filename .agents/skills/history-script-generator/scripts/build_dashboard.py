@@ -390,7 +390,7 @@ def create_dashboard(target_dir=None):
             f'    <div id="{grp_copy_id}" data-copy="{e(grp_bundle)}" style="display:none"></div>'
             f'    <button class="copy-btn copy-btn-xs action-btn-ghost" onclick="copyBox(\'{grp_copy_id}\', this)">Copy หมวด {ck.capitalize()}</button>'
             f'  </div>'
-            f'  <div class="stack-list">'
+            f'  <div class="cards-grid-full {"single-col" if ck == "thumbnail" else ""}">'
         )
         for item in group_items:
             cid = f"asset-{a_idx}"
@@ -660,12 +660,12 @@ body{{
 .rail-prog-row{{display:flex;justify-content:space-between;font-size:11.5px;color:var(--t2)}}
 .rail-prog-row strong{{color:var(--emerald)}}
 
-/* Right Main Workspace */
+/* Right Main Workspace — 100% Full Width */
 .workspace{{
   min-width:0;
-  padding:20px 22px 70px;
-  max-width:860px;
+  padding:20px 28px 70px;
   width:100%;
+  max-width:none;
 }}
 .panel{{display:none}}
 .panel.active{{display:block;animation:fadeIn .18s ease}}
@@ -757,7 +757,13 @@ body{{
 .group-heading{{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t1)}}
 .dot{{width:8px;height:8px;border-radius:50%;flex-shrink:0}}
 .group-count{{font-size:10.5px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--t3)}}
-.stack-list{{display:flex;flex-direction:column;gap:11px}}
+.stack-list{{display:flex;flex-direction:column;gap:12px}}
+.cards-grid-full{{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(520px, 1fr));
+  gap:14px;
+}}
+.cards-grid-full.single-col{{grid-template-columns:1fr}}
 
 /* Copy Cards */
 .copy-card{{
@@ -947,6 +953,7 @@ body{{
   .nav-badge{{display:none}}
   .nav-num{{width:18px;height:18px;font-size:10.5px}}
   .workspace{{padding:14px 12px 60px}}
+  .cards-grid-full{{grid-template-columns:1fr}}
   .panel-bar{{position:static}}
 }}
 </style>
@@ -1055,7 +1062,7 @@ body{{
         <span class="prog-text" id="prog-txt-sb">ก๊อปแล้ว 0 / {len(sb_cards)}</span>
       </div>
       <div class="jump-bar"><span class="jump-label">ฉาก:</span>{sb_jump_html}</div>
-      <div class="stack-list">{sb_cards_html}</div>
+      <div class="cards-grid-full">{sb_cards_html}</div>
     </section>
 
     <!-- 4. STORYBOARD TO VIDEO -->
@@ -1076,7 +1083,7 @@ body{{
         <span class="prog-text" id="prog-txt-s2v">ก๊อปแล้ว 0 / {len(s2v_cards)}</span>
       </div>
       <div class="jump-bar"><span class="jump-label">ฉาก:</span>{s2v_jump_html}</div>
-      <div class="stack-list">{s2v_cards_html}</div>
+      <div class="cards-grid-full">{s2v_cards_html}</div>
     </section>
 
     <!-- 5. SUBTITLES -->
